@@ -1,0 +1,1036 @@
+---
+const site = {
+	name: "Mati 3D",
+	tagline: "Impresion 3D de precision desde Catapilco para todo Chile.",
+};
+---
+
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta
+			name="description"
+			content="Mati 3D en Catapilco, Chile: prototipado rapido, piezas personalizadas y acabados premium en impresion 3D."
+		/>
+		<title>{site.name} - Impresion 3D en Catapilco</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+		<script type="importmap">
+			{
+				"imports": {
+					"three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+				}
+			}
+		</script>
+	</head>
+	<body>
+		<div class="ambient-grid" aria-hidden="true"></div>
+		<div class="glow glow--left" data-parallax="0.08" aria-hidden="true"></div>
+		<div class="glow glow--right" data-parallax="0.04" aria-hidden="true"></div>
+		<header class="hero" id="inicio">
+			<nav class="nav">
+				<div class="brand">
+					<span class="brand-dot"></span>
+					<span class="brand-name">{site.name}</span>
+				</div>
+				<div class="nav-links">
+					<a href="#servicios">Servicios</a>
+					<a href="#explora">Explora 3D</a>
+					<a href="#procesos">Procesos</a>
+					<a href="#contacto">Contacto</a>
+				</div>
+				<a class="nav-cta" href="#contacto">Escribenos</a>
+			</nav>
+			<div class="hero-grid">
+				<div class="hero-copy">
+					<p class="eyebrow">Catapilco · Manufactura digital</p>
+					<h1>
+						<span>Imprime</span>
+						<span class="accent">ideas imposibles</span>
+						<span>en tiempo real.</span>
+					</h1>
+					<p class="subhead">
+						{site.tagline} Deja que tus productos se vean, se toquen y se prueben
+						antes de existir. Transformamos render en pieza fisica con acabados de
+						coleccion.
+					</p>
+					<div class="hero-actions">
+						<a class="primary" href="#contacto">Hablemos por WhatsApp</a>
+						<a class="secondary" href="#explora">Ver experiencia 3D</a>
+					</div>
+					<div class="hero-metrics">
+						<div>
+							<h3>48h</h3>
+							<p>prototipado express</p>
+						</div>
+						<div>
+							<h3>12+</h3>
+							<p>materiales premium</p>
+						</div>
+						<div>
+							<h3>98%</h3>
+							<p>precision micronica</p>
+						</div>
+					</div>
+				</div>
+				<div class="hero-visual">
+					<div class="hero-holo" data-parallax="0.1" aria-hidden="true">
+						<div class="holo-face holo-face--front"></div>
+						<div class="holo-face holo-face--top"></div>
+						<div class="holo-face holo-face--side"></div>
+					</div>
+					<div class="orb orb--a" data-parallax="0.07" aria-hidden="true"></div>
+				</div>
+			</div>
+		</header>
+
+		<main>
+			<section class="services" id="servicios">
+				<div class="section-heading">
+					<p class="eyebrow">De la idea a la pieza</p>
+					<h2>Servicios que elevan tu producto.</h2>
+				</div>
+				<div class="service-grid">
+					<article>
+						<h3>Prototipado rapido</h3>
+						<p>Iteraciones agiles con pruebas funcionales y tactiles en 48 horas.</p>
+					</article>
+					<article>
+						<h3>Microproduccion</h3>
+						<p>Series cortas listas para retail, exhibicion o fotografia premium.</p>
+					</article>
+					<article>
+						<h3>Postprocesos</h3>
+						<p>Acabados metalizados, resinas translucidas y pintura automatizada.</p>
+					</article>
+					<article>
+						<h3>Arquitectura y arte</h3>
+						<p>Maquetas de alto detalle con texturas tactiles y precision milimetrica.</p>
+					</article>
+				</div>
+			</section>
+
+			<section class="viewer" id="explora">
+				<div class="viewer-copy">
+					<p class="eyebrow">Interactivo</p>
+					<h2>Explora una pieza 3D en tiempo real.</h2>
+					<p>
+						Toca o arrastra para rotar. Simula el acabado, la densidad y las
+						geometrias que solo la impresion 3D puede lograr.
+					</p>
+					<div class="viewer-specs">
+						<div>
+							<span>Resolucion</span>
+							<strong>20 micras</strong>
+						</div>
+						<div>
+							<span>Material</span>
+							<strong>Resina cristalina</strong>
+						</div>
+						<div>
+							<span>Acabado</span>
+							<strong>Clearcoat HD</strong>
+						</div>
+					</div>
+				</div>
+				<div class="viewer-canvas">
+					<canvas id="print3d-canvas" aria-label="Vista 3D interactiva"></canvas>
+					<div class="viewer-hint">Arrastra para rotar</div>
+					<noscript>Activa JavaScript para ver la experiencia 3D.</noscript>
+				</div>
+			</section>
+
+			<section class="process" id="procesos">
+				<div class="section-heading">
+					<p class="eyebrow">Workflow</p>
+					<h2>Un flujo de trabajo ultra preciso.</h2>
+				</div>
+				<div class="process-steps">
+					<div class="step">
+						<span>01</span>
+						<h3>Diagnostico creativo</h3>
+						<p>Analizamos uso, resistencia, tacto y objetivos comerciales.</p>
+					</div>
+					<div class="step">
+						<span>02</span>
+						<h3>Modelado experto</h3>
+						<p>Optimizamos topologia y dejamos lista la pieza para imprimir.</p>
+					</div>
+					<div class="step">
+						<span>03</span>
+						<h3>Impresion calibrada</h3>
+						<p>Control de temperatura, velocidad y volumen por micra.</p>
+					</div>
+					<div class="step">
+						<span>04</span>
+						<h3>Acabado premium</h3>
+						<p>Lijado fino, pintura, recubrimientos y armado final.</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="materials">
+				<div class="section-heading">
+					<p class="eyebrow">Materiales</p>
+					<h2>Texturas y acabados para cada vision.</h2>
+				</div>
+				<div class="material-grid">
+					<article>
+						<h3>Polimeros tactiles</h3>
+						<p>Flexibles, suaves y resistentes para prototipos funcionales.</p>
+					</article>
+					<article>
+						<h3>Resinas translucidas</h3>
+						<p>Brillo optico para luminarias, packaging y display.</p>
+					</article>
+					<article>
+						<h3>Compuestos tecnicos</h3>
+						<p>Fibra corta y alta densidad para piezas de alto impacto.</p>
+					</article>
+					<article>
+						<h3>Acabados especiales</h3>
+						<p>Metalizados, soft-touch, ceramicos y efectos holograficos.</p>
+					</article>
+				</div>
+			</section>
+
+			<section class="gallery" id="galeria">
+				<div class="section-heading">
+					<p class="eyebrow">Portafolio</p>
+					<h2>Proyectos que se sienten futuristas.</h2>
+				</div>
+				<div class="gallery-grid">
+					<div class="gallery-card">
+						<h3>Wearables interactivos</h3>
+						<p>Geometrias organicas con sensores embebidos.</p>
+					</div>
+					<div class="gallery-card">
+						<h3>Retail premium</h3>
+						<p>Exhibidores custom con iluminacion y textura satin.</p>
+					</div>
+					<div class="gallery-card">
+						<h3>Arquitectura inmersiva</h3>
+						<p>Maquetas con precision milimetrica y acabados mixtos.</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="cta" id="contacto">
+				<div>
+					<p class="eyebrow">Listo para imprimir?</p>
+					<h2>Impresion 3D premium en Catapilco.</h2>
+					<p>
+						Escribenos por WhatsApp o Instagram y recibe una propuesta con tiempos,
+						costos y acabados.
+					</p>
+				</div>
+				<div class="cta-card">
+					<div>
+						<span>WhatsApp</span>
+						<strong>+56 9 0000 0000</strong>
+					</div>
+					<div>
+						<span>Instagram</span>
+						<strong>@mati3d</strong>
+					</div>
+					<a class="primary" href="https://wa.me/56900000000">Escribir por WhatsApp</a>
+					<a class="secondary" href="https://instagram.com/mati3d">Ver Instagram</a>
+				</div>
+			</section>
+		</main>
+
+		<footer class="footer">
+			<p>{site.name} · Impresion 3D en Catapilco, Chile.</p>
+			<div>
+				<a href="#inicio">Inicio</a>
+				<a href="#servicios">Servicios</a>
+				<a href="#explora">Explora 3D</a>
+			</div>
+		</footer>
+
+		<script type="module">
+			const prefersReducedMotion = window.matchMedia(
+				"(prefers-reduced-motion: reduce)"
+			).matches;
+
+			const parallaxItems = Array.from(
+				document.querySelectorAll("[data-parallax]")
+			);
+
+			const updateParallax = () => {
+				const scrollY = window.scrollY;
+				parallaxItems.forEach((item) => {
+					const speed = Number(item.dataset.parallax || 0);
+					item.style.setProperty("--parallax", `${scrollY * speed}px`);
+				});
+			};
+
+			if (!prefersReducedMotion && parallaxItems.length) {
+				updateParallax();
+				window.addEventListener("scroll", () => {
+					window.requestAnimationFrame(updateParallax);
+				});
+			}
+
+			const canvas = document.getElementById("print3d-canvas");
+
+			if (canvas) {
+				const [THREE, controlsModule] = await Promise.all([
+					import("https://unpkg.com/three@0.160.0/build/three.module.js"),
+					import(
+						"https://unpkg.com/three@0.160.0/examples/jsm/controls/OrbitControls.js"
+					),
+				]);
+				const { OrbitControls } = controlsModule;
+
+				const scene = new THREE.Scene();
+				scene.fog = new THREE.Fog(0x0b0e12, 3.5, 9);
+
+				const renderer = new THREE.WebGLRenderer({
+					canvas,
+					antialias: true,
+					alpha: true,
+				});
+				renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+				const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+				camera.position.set(0, 0.6, 3.2);
+
+				const controls = new OrbitControls(camera, renderer.domElement);
+				controls.enablePan = false;
+				controls.enableZoom = false;
+				controls.enableDamping = true;
+				controls.rotateSpeed = 0.6;
+				controls.autoRotate = !prefersReducedMotion;
+				controls.autoRotateSpeed = 0.8;
+				controls.minPolarAngle = Math.PI * 0.35;
+				controls.maxPolarAngle = Math.PI * 0.65;
+
+				const ambient = new THREE.AmbientLight(0xffffff, 0.45);
+				const keyLight = new THREE.DirectionalLight(0x9ef7ff, 1.2);
+				keyLight.position.set(3, 4, 2);
+				const fillLight = new THREE.PointLight(0x4d6fff, 1, 8);
+				fillLight.position.set(-2, -1, 3);
+				scene.add(ambient, keyLight, fillLight);
+
+				const group = new THREE.Group();
+				scene.add(group);
+
+				const shellMaterial = new THREE.MeshPhysicalMaterial({
+					color: 0x8ee9ff,
+					metalness: 0.55,
+					roughness: 0.2,
+					clearcoat: 0.85,
+					clearcoatRoughness: 0.18,
+					transmission: 0.15,
+				});
+				const accentMaterial = new THREE.MeshStandardMaterial({
+					color: 0x1f355a,
+					metalness: 0.2,
+					roughness: 0.6,
+					emissive: 0x0b1530,
+				});
+				const glowMaterial = new THREE.MeshBasicMaterial({
+					color: 0x64f8d8,
+					wireframe: true,
+					transparent: true,
+					opacity: 0.2,
+				});
+
+				const barDepth = 0.22;
+				const barMaterial = shellMaterial;
+				const accentBars = accentMaterial;
+
+				const createBar = (width, height) =>
+					new THREE.BoxGeometry(width, height, barDepth);
+
+				const letter3 = new THREE.Group();
+				const topBar = new THREE.Mesh(createBar(0.9, 0.16), barMaterial);
+				topBar.position.set(0, 0.45, 0);
+				const midBar = new THREE.Mesh(createBar(0.7, 0.14), barMaterial);
+				midBar.position.set(-0.05, 0, 0);
+				const bottomBar = new THREE.Mesh(createBar(0.9, 0.16), barMaterial);
+				bottomBar.position.set(0, -0.45, 0);
+
+				const rightTop = new THREE.Mesh(createBar(0.16, 0.4), accentBars);
+				rightTop.position.set(0.37, 0.22, 0);
+				const rightBottom = new THREE.Mesh(createBar(0.16, 0.4), accentBars);
+				rightBottom.position.set(0.37, -0.22, 0);
+
+				letter3.add(topBar, midBar, bottomBar, rightTop, rightBottom);
+				letter3.position.x = -0.75;
+
+				const letterD = new THREE.Group();
+				const dShape = new THREE.Shape();
+				dShape.moveTo(-0.45, -0.6);
+				dShape.lineTo(-0.45, 0.6);
+				dShape.absarc(-0.25, 0, 0.6, Math.PI / 2, -Math.PI / 2, true);
+				dShape.lineTo(-0.45, -0.6);
+
+				const dHole = new THREE.Path();
+				dHole.moveTo(-0.33, -0.38);
+				dHole.lineTo(-0.33, 0.38);
+				dHole.absarc(-0.25, 0, 0.38, Math.PI / 2, -Math.PI / 2, true);
+				dHole.lineTo(-0.33, -0.38);
+				dShape.holes.push(dHole);
+
+				const dGeometry = new THREE.ExtrudeGeometry(dShape, {
+					depth: barDepth,
+					bevelEnabled: true,
+					bevelSize: 0.03,
+					bevelThickness: 0.03,
+					bevelSegments: 2,
+				});
+				dGeometry.center();
+				const dMesh = new THREE.Mesh(dGeometry, barMaterial);
+				dMesh.position.z = -barDepth / 2;
+
+				const dGlow = new THREE.Mesh(
+					new THREE.ExtrudeGeometry(dShape, {
+						depth: 0.02,
+						bevelEnabled: false,
+					}),
+					glowMaterial
+				);
+				dGlow.geometry.center();
+				dGlow.position.z = -barDepth / 2 - 0.04;
+
+				letterD.add(dMesh, dGlow);
+				letterD.position.x = 0.7;
+
+				const baseRing = new THREE.Mesh(
+					new THREE.TorusGeometry(1.25, 0.04, 16, 80),
+					accentMaterial
+				);
+				baseRing.rotation.x = Math.PI / 2;
+				baseRing.position.y = -1.1;
+
+				const aura = new THREE.Mesh(
+					new THREE.IcosahedronGeometry(1.3, 1),
+					glowMaterial
+				);
+
+				group.add(letter3, letterD, baseRing, aura);
+
+				const resize = () => {
+					const { width, height } = canvas.getBoundingClientRect();
+					const safeHeight = Math.max(height, 320);
+					renderer.setSize(width, safeHeight, false);
+					camera.aspect = width / safeHeight;
+					camera.updateProjectionMatrix();
+				};
+				resize();
+				window.addEventListener("resize", resize);
+
+				const animate = () => {
+					group.rotation.y += 0.003;
+					group.rotation.x = Math.sin(Date.now() * 0.0006) * 0.08;
+					controls.update();
+					renderer.render(scene, camera);
+					requestAnimationFrame(animate);
+				};
+				animate();
+			}
+		</script>
+	</body>
+</html>
+
+<style>
+	:global(:root) {
+		color-scheme: dark;
+		--bg: #07090d;
+		--bg-soft: #0d1017;
+		--bg-card: #101623;
+		--accent: #6fffd2;
+		--accent-strong: #80b2ff;
+		--text: #f4f6fb;
+		--text-muted: #b0bacb;
+		--stroke: rgba(255, 255, 255, 0.08);
+		--shadow: 0 40px 80px rgba(10, 12, 20, 0.6);
+		font-family: "Space Grotesk", system-ui, sans-serif;
+		background-color: var(--bg);
+	}
+
+	:global(*) {
+		box-sizing: border-box;
+	}
+
+	:global(body) {
+		margin: 0;
+		min-height: 100vh;
+		color: var(--text);
+		background: radial-gradient(circle at top, #1b2333 0%, #07090d 45%, #05070b 100%);
+		overflow-x: hidden;
+	}
+
+	:global(a) {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	:global(img) {
+		max-width: 100%;
+		display: block;
+	}
+
+	.ambient-grid {
+		position: fixed;
+		inset: 0;
+		background-image: linear-gradient(
+				transparent 78%,
+				rgba(255, 255, 255, 0.04) 80%
+			),
+			linear-gradient(90deg, transparent 78%, rgba(255, 255, 255, 0.04) 80%);
+		background-size: 80px 80px;
+		opacity: 0.2;
+		pointer-events: none;
+	}
+
+	.glow {
+		position: absolute;
+		border-radius: 999px;
+		filter: blur(0);
+		background: radial-gradient(circle, rgba(111, 255, 210, 0.35), transparent 70%);
+		transform: translate3d(0, var(--parallax, 0px), 0);
+	}
+
+	.glow--left {
+		width: 420px;
+		height: 420px;
+		top: -80px;
+		left: -120px;
+		opacity: 0.7;
+	}
+
+	.glow--right {
+		width: 560px;
+		height: 560px;
+		top: 20vh;
+		right: -180px;
+		background: radial-gradient(circle, rgba(128, 178, 255, 0.3), transparent 70%);
+	}
+
+	.hero {
+		padding: 32px 6vw 120px;
+		position: relative;
+		overflow: hidden;
+	}
+
+	.nav {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+		position: sticky;
+		top: 20px;
+		z-index: 3;
+		backdrop-filter: blur(12px);
+		padding: 14px 20px;
+		border-radius: 999px;
+		background: rgba(10, 12, 20, 0.6);
+		border: 1px solid var(--stroke);
+		box-shadow: var(--shadow);
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+	}
+
+	.brand-dot {
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+		background: var(--accent);
+		box-shadow: 0 0 20px rgba(111, 255, 210, 0.7);
+	}
+
+	.nav-links {
+		display: flex;
+		gap: 18px;
+		font-size: 0.95rem;
+		color: var(--text-muted);
+	}
+
+	.nav-links a:hover {
+		color: var(--text);
+	}
+
+	.nav-cta {
+		padding: 10px 18px;
+		border-radius: 999px;
+		background: linear-gradient(120deg, var(--accent), var(--accent-strong));
+		color: #06080d;
+		font-weight: 600;
+		box-shadow: 0 16px 32px rgba(90, 120, 255, 0.3);
+	}
+
+	.hero-grid {
+		margin-top: 80px;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		gap: 60px;
+		align-items: center;
+	}
+
+	.hero-copy h1 {
+		font-family: "Syne", sans-serif;
+		font-size: clamp(2.6rem, 4vw, 4.6rem);
+		line-height: 1.05;
+		margin: 0 0 24px;
+	}
+
+	.hero-copy h1 span {
+		display: block;
+	}
+
+	.hero-copy .accent {
+		color: var(--accent);
+		text-shadow: 0 0 30px rgba(111, 255, 210, 0.4);
+	}
+
+	.eyebrow {
+		text-transform: uppercase;
+		letter-spacing: 0.35em;
+		font-size: 0.75rem;
+		color: var(--text-muted);
+		margin-bottom: 16px;
+	}
+
+	.subhead {
+		font-size: 1.1rem;
+		line-height: 1.7;
+		color: var(--text-muted);
+		margin-bottom: 32px;
+		max-width: 520px;
+	}
+
+	.hero-actions {
+		display: flex;
+		gap: 16px;
+		flex-wrap: wrap;
+		margin-bottom: 36px;
+	}
+
+	.primary,
+	.secondary {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 999px;
+		padding: 12px 22px;
+		font-weight: 600;
+		border: 1px solid transparent;
+	}
+
+	.primary {
+		background: linear-gradient(120deg, var(--accent), var(--accent-strong));
+		color: #061016;
+	}
+
+	.secondary {
+		border-color: var(--stroke);
+		color: var(--text);
+		background: rgba(255, 255, 255, 0.04);
+	}
+
+	.hero-metrics {
+		display: flex;
+		gap: 24px;
+		flex-wrap: wrap;
+	}
+
+	.hero-metrics h3 {
+		font-size: 1.6rem;
+		margin: 0 0 4px;
+	}
+
+	.hero-metrics p {
+		margin: 0;
+		color: var(--text-muted);
+		font-size: 0.95rem;
+	}
+
+	.hero-visual {
+		position: relative;
+		min-height: 420px;
+		overflow: visible;
+	}
+
+	.hero-holo {
+		position: absolute;
+		width: 220px;
+		height: 220px;
+		top: 120px;
+		left: 10%;
+		z-index: 2;
+		--holo-x: 0px;
+		--holo-rot-x: 18deg;
+		--holo-rot-y: -26deg;
+		transform-style: preserve-3d;
+		transform: translate3d(var(--holo-x), var(--parallax, 0px), 0)
+			rotateX(var(--holo-rot-x)) rotateY(var(--holo-rot-y));
+		animation: float-holo 3.8s ease-in-out infinite;
+		pointer-events: none;
+	}
+
+	.holo-face {
+		position: absolute;
+		inset: 0;
+		border-radius: 28px;
+		border: 1px solid rgba(255, 255, 255, 0.2);
+		background: linear-gradient(
+			135deg,
+			rgba(111, 255, 210, 0.35),
+			rgba(128, 178, 255, 0.15)
+		);
+		box-shadow: 0 30px 60px rgba(10, 14, 28, 0.45);
+	}
+
+	.holo-face--front {
+		transform: translateZ(20px);
+	}
+
+	.holo-face--top {
+		transform: rotateX(90deg) translateZ(110px);
+		height: 70px;
+		background: linear-gradient(
+			135deg,
+			rgba(111, 255, 210, 0.25),
+			rgba(128, 178, 255, 0.08)
+		);
+	}
+
+	.holo-face--side {
+		transform: rotateY(90deg) translateZ(110px);
+		width: 70px;
+		background: linear-gradient(
+			135deg,
+			rgba(111, 255, 210, 0.2),
+			rgba(128, 178, 255, 0.1)
+		);
+	}
+
+	.orb {
+		position: absolute;
+		z-index: 1;
+		border-radius: 50%;
+		background: radial-gradient(circle, rgba(111, 255, 210, 0.4), transparent 70%);
+		transform: translate3d(0, var(--parallax, 0px), 0);
+		animation: float-orb 5s ease-in-out infinite;
+		pointer-events: none;
+	}
+
+	.orb--a {
+		width: 200px;
+		height: 200px;
+		top: 80px;
+		right: 10%;
+		background: radial-gradient(circle, rgba(128, 178, 255, 0.4), transparent 70%);
+	}
+
+	@keyframes float-holo {
+		0%,
+		100% {
+			transform: translate3d(var(--holo-x), var(--parallax, 0px), 0)
+				rotateX(var(--holo-rot-x)) rotateY(var(--holo-rot-y));
+		}
+		50% {
+			transform: translate3d(
+					var(--holo-x),
+					calc(var(--parallax, 0px) - 22px),
+					0
+				)
+				rotateX(calc(var(--holo-rot-x) + 2deg))
+				rotateY(calc(var(--holo-rot-y) + 12deg));
+		}
+	}
+
+	@keyframes float-orb {
+		0%,
+		100% {
+			transform: translate3d(0, var(--parallax, 0px), 0);
+		}
+		50% {
+			transform: translate3d(0, calc(var(--parallax, 0px) - 18px), 0);
+		}
+	}
+
+	main {
+		display: flex;
+		flex-direction: column;
+		gap: 120px;
+		padding: 0 6vw 160px;
+	}
+
+	.section-heading {
+		max-width: 560px;
+	}
+
+	.section-heading h2 {
+		font-family: "Syne", sans-serif;
+		font-size: clamp(2rem, 3.2vw, 3rem);
+		margin: 0;
+	}
+
+	.services {
+		display: grid;
+		gap: 48px;
+	}
+
+	.service-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: 24px;
+	}
+
+	.service-grid article,
+	.material-grid article,
+	.gallery-card,
+	.step {
+		background: var(--bg-card);
+		border: 1px solid var(--stroke);
+		border-radius: 20px;
+		padding: 24px;
+		box-shadow: var(--shadow);
+	}
+
+	.service-grid h3,
+	.material-grid h3,
+	.gallery-card h3,
+	.step h3 {
+		margin-top: 0;
+	}
+
+	.service-grid p,
+	.material-grid p,
+	.gallery-card p,
+	.step p {
+		color: var(--text-muted);
+	}
+
+	.viewer {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 40px;
+		align-items: center;
+	}
+
+	.viewer-canvas {
+		position: relative;
+		min-height: 360px;
+		border-radius: 24px;
+		border: 1px solid var(--stroke);
+		background: radial-gradient(circle at top, rgba(111, 255, 210, 0.18), transparent 65%),
+			linear-gradient(140deg, rgba(15, 20, 35, 0.9), rgba(8, 10, 18, 0.95));
+		overflow: hidden;
+	}
+
+	#print3d-canvas {
+		width: 100%;
+		height: 100%;
+		display: block;
+		touch-action: none;
+	}
+
+	.viewer-hint {
+		position: absolute;
+		bottom: 16px;
+		right: 16px;
+		font-size: 0.85rem;
+		color: var(--text-muted);
+		background: rgba(10, 12, 20, 0.7);
+		padding: 6px 12px;
+		border-radius: 999px;
+		border: 1px solid var(--stroke);
+	}
+
+	.viewer-specs {
+		display: grid;
+		gap: 16px;
+		margin-top: 24px;
+	}
+
+	.viewer-specs div {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		padding: 14px 18px;
+		border-radius: 16px;
+		background: rgba(16, 22, 35, 0.6);
+		border: 1px solid var(--stroke);
+	}
+
+	.viewer-specs span {
+		font-size: 0.8rem;
+		color: var(--text-muted);
+		text-transform: uppercase;
+		letter-spacing: 0.2em;
+	}
+
+	.viewer-specs strong {
+		font-size: 1.1rem;
+	}
+
+	.process-steps {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+		gap: 20px;
+	}
+
+	.step span {
+		font-family: "Syne", sans-serif;
+		font-size: 1.4rem;
+		color: var(--accent);
+	}
+
+	.materials {
+		display: grid;
+		gap: 48px;
+	}
+
+	.material-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: 24px;
+	}
+
+	.gallery {
+		display: grid;
+		gap: 40px;
+	}
+
+	.gallery-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		gap: 24px;
+	}
+
+	.gallery-card {
+		min-height: 200px;
+		background: linear-gradient(
+			140deg,
+			rgba(111, 255, 210, 0.12),
+			rgba(20, 25, 40, 0.9)
+		);
+	}
+
+	.cta {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		gap: 32px;
+		background: linear-gradient(
+			120deg,
+			rgba(111, 255, 210, 0.18),
+			rgba(128, 178, 255, 0.18)
+		);
+		padding: 48px;
+		border-radius: 28px;
+		border: 1px solid rgba(255, 255, 255, 0.15);
+		box-shadow: var(--shadow);
+	}
+
+	.cta-card {
+		background: rgba(12, 16, 26, 0.9);
+		border-radius: 20px;
+		padding: 24px;
+		display: grid;
+		gap: 18px;
+		border: 1px solid var(--stroke);
+	}
+
+	.cta-card span {
+		font-size: 0.75rem;
+		color: var(--text-muted);
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+	}
+
+	.footer {
+		padding: 40px 6vw 60px;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		color: var(--text-muted);
+		border-top: 1px solid var(--stroke);
+	}
+
+	.footer a {
+		margin-right: 16px;
+	}
+
+	@media (max-width: 900px) {
+		.nav {
+			flex-wrap: wrap;
+			position: relative;
+			border-radius: 20px;
+		}
+
+		.nav-links {
+			flex-wrap: wrap;
+			justify-content: center;
+		}
+
+		.hero-grid {
+			margin-top: 40px;
+		}
+
+		.hero-visual {
+			min-height: 360px;
+		}
+
+		.hero-holo {
+			top: 40px;
+			left: 50%;
+			--holo-x: -50%;
+			--holo-rot-x: 16deg;
+			--holo-rot-y: -18deg;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.nav-cta {
+			width: 100%;
+			text-align: center;
+		}
+
+		.hero-holo {
+			width: 180px;
+			height: 180px;
+		}
+
+		.orb--a {
+			width: 160px;
+			height: 160px;
+			right: 0;
+		}
+
+		.cta {
+			padding: 32px 24px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.glow,
+		.orb {
+			transform: none;
+		}
+
+		.hero-holo,
+		.orb {
+			animation: none;
+		}
+	}
+</style>
